@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en" id="top">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tom Wang</title>
+  <meta name="description" content="Tom Wang studies electrical and computer engineering at Princeton. Robotics research, electric boats, and a humanoid learning to skateboard.">
+  <meta property="og:title" content="Tom Wang">
+  <meta property="og:description" content="Robotics, engineering, and skateboarding at Princeton.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/leaf.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script>
+    try {
+      if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark'
+    } catch {}
+  </script>
+  <script defer src="site.js"></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="sprites" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 16 16">
+      <path d="M3.5 12.5l9-9M4.5 3.5h8v8" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="play" viewBox="0 0 18 18">
+      <circle cx="9" cy="9" r="8.5"/><path fill="var(--paper)" d="M7 5.4v7.2L12.7 9z"/>
+    </symbol>
+  </svg>
+  <header>
+    <h1>Tom Wang</h1>
+    <nav aria-label="On this page">
+      <a href="#projects">Projects</a>
+      <a href="#work">Work</a>
+      <a href="#research">Research</a>
+      <button id="theme" hidden aria-label="Switch to dark mode">
+        <svg class="moon" viewBox="0 0 18 18" aria-hidden="true">
+          <path d="M7 1h3v2H8v5h2v2h5V8h2v4h-2v2h-2v2H6v-2H4v-2H2V6h2V3h3Z"/>
+        </svg>
+        <svg class="sun" viewBox="0 0 18 18" aria-hidden="true">
+          <path d="M8 0h2v3H8zm0 15h2v3H8zM0 8h3v2H0zm15 0h3v2h-3zM2 2h2v2H2zm12 0h2v2h-2zM2 14h2v2H2zm12 0h2v2h-2zM7 5h4v2h2v4h-2v2H7v-2H5V7h2Z"/>
+        </svg>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+    <div class="panorama">
+      <img src="assets/princeton.webp" width="2172" height="724" fetchpriority="high" alt="Pixel art of a skateboarder and a robot dog crossing Princeton’s campus in autumn.">
+      <div aria-hidden="true" class="leaves"><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+    <div class="intro">
+      <p>I'm a student at Princeton studying electrical and computer engineering, with a focus on robotics. I'm interested in RL, robot foundation models, and the intersection between software and hardware.</p>
+    </div>
+    <div class="contact">
+      <a href="mailto:tw6600@princeton.edu">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <rect x="1.8" y="3.8" width="16.4" height="12.4" rx="2.2"/><path d="m2.4 5.3 7.6 5.5 7.6-5.5"/>
+        </svg>Email
+      </a>
+      <a href="https://github.com/tom05919">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="currentColor" d="M12 .6a11.7 11.7 0 0 0-3.7 22.8c.6.1.8-.2.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.8-1.3-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.7.4-1.2.7-1.5-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.5-2.3 1.2-3.2-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.3 11.3 0 0 1 5.9 0c2.2-1.5 3.2-1.2 3.2-1.2.7 1.6.3 2.8.1 3.1.8.9 1.2 1.9 1.2 3.2 0 4.5-2.7 5.5-5.3 5.8.4.3.8 1.1.8 2.2v3.2c0 .4.2.7.8.6A11.7 11.7 0 0 0 12 .6Z"/>
+        </svg>GitHub
+      </a>
+      <a href="https://www.linkedin.com/in/tom-wang-105a6722b/">
+        <svg viewBox="0 0 20 20" aria-hidden="true">
+          <path fill="currentColor" fill-rule="evenodd" d="M3 1h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2Zm.8 6.8v8.5h2.6V7.8Zm1.3-4.2a1.5 1.5 0 1 0 0 3 1.5 1.5 0 1 0 0-3Zm3.1 4.2v8.5h2.6v-4.2c0-1.1.2-2.2 1.6-2.2s1.4 1.2 1.4 2.3v4.1h2.6v-4.6c0-2.3-.5-4.1-3.2-4.1-1.3 0-2.1.7-2.5 1.4V7.8Z"/>
+        </svg>LinkedIn
+      </a>
+    </div>
+
+    <section id="projects">
+      <h2>Projects</h2>
+      <article>
+        <h3>Robot Skateboarder</h3>
+        <p>I trained a Unitree G1 in MuJoCo to ollie and tre flip. The robot controls its joints, so the only way to flip the board is to use its feet. It landed 94 of 100 tre flips down three stairs in simulation.</p>
+        <a class="more replay" href="assets/tre-flip.mp4">Watch the tre flip <svg aria-hidden="true"><use href="#play"/></svg></a>
+      </article>
+      <article>
+        <h3>Following one person through a crowd</h3>
+        <p>I built a robot that uses a camera and lidar to follow a person I pick. On one 72-meter drive it lost sight of that person nine times and found the right person again every time.</p>
+        <a class="more" href="https://github.com/tom05919/RobotPersonFollowing">Code <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </article>
+    </section>
+
+    <section id="work">
+      <h2>Work</h2>
+      <details>
+        <summary>
+          <img src="assets/dog.svg" alt="">
+          <span>CoNSeRT Laboratory<small>Robotics &amp; Embodied AI Research Intern</small></span>
+          <span class="date">Summer 2026</span>
+        </summary>
+        <p>At the University of West Attica in Athens, I built <a href="#research">EdgeJudge</a> to help a robot dog stop when it reaches a target. The navigation model could follow instructions but had no way to say “I’m here.”</p>
+      </details>
+      <details>
+        <summary>
+          <img src="assets/arch.svg" alt="">
+          <span>Princeton Robot Planning and Learning Lab<small>Student Researcher</small></span>
+          <span class="date">Fall 2025</span>
+        </summary>
+        <p>I worked with Prof. Tom Silver on how much detail a robot needs to plan around clutter. <a href="https://github.com/tom05919/pragmatic-real2sim2real">Simplifying obstacle shapes</a> cut planning time from 6.27 to 4.40 seconds in our most cluttered scenes, with no drop in success.</p>
+      </details>
+      <details>
+        <summary>
+          <img src="assets/box.svg" alt="">
+          <span>Amazon<small>Software Development Intern, Alexa+</small></span>
+          <span class="date">Summer 2025</span>
+        </summary>
+        <p>In Seattle, I built image retrieval and caching for Alexa+ and tested it across six Echo device models.</p>
+      </details>
+      <details>
+        <summary>
+          <img src="assets/boat.svg" alt="">
+          <span>Princeton Electric Speed Boating<small>Lead Electrical Engineer, Low Voltage</small></span>
+          <span class="date">2024 – now</span>
+        </summary>
+        <p>I designed a control board and wrote the throttle firmware for our electric hydroplane. We finished first out of 12 boats in the 2026 PEP race, more than four minutes ahead of second place.</p>
+      </details>
+      <details>
+        <summary>
+          <img src="assets/graph.svg" alt="">
+          <span>Princeton Quantitative Trading Club<small>Co-founder &amp; Technology Lead</small></span>
+          <span class="date">2024 – now</span>
+        </summary>
+        <p>I led a team of four building a trading exchange for our competition and wrote the <a href="https://github.com/tom05919/pqt-student-kit">Python client</a>. The competition drew 58 registered teams, and the exchange processed 176,000 new orders.</p>
+      </details>
+    </section>
+
+    <section id="research">
+      <h2>Research</h2>
+      <article>
+        <h3>EdgeJudge: Training-Free Goal Termination for Frozen Language-Conditioned Navigation Policies on a Legged Robot</h3>
+        <div class="byline"><strong>G. Wang</strong> and A.-P. Michalopoulos <span>·</span> Accepted at IEEE/SICE SII 2027</div>
+        <p>In 27 real-world trials, a Unitree Go2 stopped on its own 23 times and reached the requested stopping point 21 times. We didn’t retrain the navigation model.</p>
+        <a class="more" href="https://github.com/tom05919/EdgeJudge">Code <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </article>
+    </section>
+  </main>
+  <footer>
+    <a href="mailto:tw6600@princeton.edu">tw6600@princeton.edu</a>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+  <dialog aria-labelledby="clip-title">
+    <div class="clip-header">
+      <h3 id="clip-title">Tre flip down three stairs</h3>
+      <button id="close" aria-label="Close replay">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 3 10 10M3 13 13 3" stroke="currentColor" stroke-linecap="round" stroke-width="1.6"/></svg>
+      </button>
+    </div>
+    <video controls muted playsinline loop preload="none" src="assets/tre-flip.mp4" width="960" height="520" aria-label="Slow-motion simulation of a G1 jumping and flipping a skateboard down three steps, landing on the board and riding away."></video>
+    <p>Unitree G1 in MuJoCo · Slow-motion simulation</p>
+  </dialog>
+</body>
+</html>
