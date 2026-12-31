@@ -31,6 +31,3 @@ the `robot-skateboarder` project, not here, and build it again from there:
 ```sh
 cd site && npx vite build --outDir ~/personal_website/tre-flip --emptyOutDir
 ```
-
-The build empties the folder, so restore `tre-flip/licenses.txt` afterwards with
-`git checkout tre-flip/licenses.txt`.
