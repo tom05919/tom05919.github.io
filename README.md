@@ -21,3 +21,16 @@ Push changes to `main` to update the site. The empty `.nojekyll` file enables
 direct static file publishing. No build step is needed.
 
 The font licenses for Inter and Newsreader are in `assets/`.
+
+## Project Tre Flip
+
+`tre-flip/` is a built copy of the Project Tre Flip website, served at
+[tom05919.github.io/tre-flip](https://tom05919.github.io/tre-flip/). Edit it in
+the `robot-skateboarder` project, not here, and build it again from there:
+
+```sh
+cd site && npx vite build --outDir ~/personal_website/tre-flip --emptyOutDir
+```
+
+The build empties the folder, so restore `tre-flip/licenses.txt` afterwards with
+`git checkout tre-flip/licenses.txt`.

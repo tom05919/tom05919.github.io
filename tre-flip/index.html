@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A robot learned to tre flip — Project Tre Flip</title>
+  <meta name="description" content="A simulated Unitree G1 learned to land ollies and tre flips on flat ground and down stairs. Watch in slow motion or try the trained robot live in your browser.">
+  <link rel="icon" href="./mark.svg" type="image/svg+xml">
+  <script type="module" crossorigin src="./assets/index-EhrFngHi.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/preload-helper-DVGy2Y_0.js">
+  <link rel="stylesheet" crossorigin href="./assets/index-Bjonw01-.css">
+</head>
+<body>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="arrow-right" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path d="M8.5 5v14m7-14v14" stroke-width="4"/></symbol>
+  <symbol id="pad" viewBox="0 0 24 24"><path d="M8 5.5h8c3 0 4 2.5 4.8 6l1 5c.6 3-2 4.5-4 2.4L15 16H9l-2.8 2.9c-2 2.1-4.6.6-4-2.4l1-5C4 8 5 5.5 8 5.5zM6 11h4m-2-2v4m7-1.5h.1M17.5 9h.1"/></symbol>
+  <symbol id="camera" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="5.5"/><path d="M9 12q0-3 3-3"/></symbol>
+  <symbol id="reset" viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 .5 6"/></symbol>
+</svg>
+<nav class="menu" aria-label="Sections">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="./mark.svg" alt="" width="47" height="39">Project Tre Flip</a>
+    <button class="menu-toggle" aria-label="Menu" aria-controls="links" aria-expanded="false"><span></span><span></span></button>
+    <div class="links" id="links">
+      <a href="#tricks">Tricks</a>
+      <a href="#training">Training</a>
+      <a href="#results">Results</a>
+      <a href="#about">About</a>
+      <a href="#skate" class="primary"><svg><use href="#pad"/></svg>Try it live</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <header class="hero" id="top">
+    <canvas id="hero" role="img" aria-label="A G1 lands a tre flip down three stairs, seen from the bottom step"></canvas>
+    <div class="hero-words">
+      <h1>A robot learned to <span id="spin" aria-label="tre flip">tre flip</span></h1>
+      <p>A simulated Unitree G1 lands ollies and tre flips on flat ground and down stairs.</p>
+      <div class="scrub">
+        <button class="circle" id="play-cover" aria-label="Replay sequence"><svg><use href="#reset"/></svg></button>
+        <input type="range" id="scrub" min="0" max="1000" value="1000" aria-label="Move through the trick">
+        <button id="lens" class="lens" title="Switch to classic lens"><svg><use href="#camera"/></svg><span>Fisheye</span></button>
+      </div>
+    </div>
+  </header>
+
+  <section id="skate" class="playground">
+    <div class="wrap">
+      <div class="section-head">
+        <div><span class="small tag">Playground</span><h2>Try it yourself</h2></div>
+        <p>Pick a drop and call a trick. The trained robot runs live in your browser. Tap anywhere in the scene to push it.</p>
+      </div>
+      <div class="game">
+        <div class="rink">
+          <canvas id="live" role="button" tabindex="0" aria-label="Push the robot. Press T for a tre flip or O for an ollie."></canvas>
+          <span id="push" aria-hidden="true"></span>
+          <div class="status"><span id="verdict" role="status">Loading simulation…</span><span id="tally">0 of 0 landed</span></div>
+          <button id="live-lens" class="lens" title="Switch to classic lens"><svg><use href="#camera"/></svg><span>Fisheye</span></button>
+          <button id="reset-run" class="circle" title="Reset rider" aria-label="Reset rider" disabled><svg><use href="#reset"/></svg></button>
+        </div>
+        <div class="controls">
+          <div class="go">
+            <button id="do-tre" class="primary" disabled>Tre flip <kbd>T</kbd></button>
+            <button id="do-ollie" class="primary" disabled>Ollie <kbd>O</kbd></button>
+          </div>
+          <fieldset><legend>Stairs</legend>
+            <label><input type="radio" name="stairs" value="0" checked>Flat</label>
+            <label><input type="radio" name="stairs" value="1">1</label>
+            <label><input type="radio" name="stairs" value="2">2</label>
+            <label><input type="radio" name="stairs" value="3">3</label>
+          </fieldset>
+          <fieldset><legend>Speed</legend>
+            <label><input type="radio" name="speed" value="0.25">¼×</label>
+            <label><input type="radio" name="speed" value="0.5">½×</label>
+            <label><input type="radio" name="speed" value="1" checked>1×</label>
+          </fieldset>
+          <label class="hide"><input type="checkbox" id="feel">Hide board</label>
+        </div>
+      </div>
+      <p class="note">The G1 can sense its own movement. It gets a cue to jump, but it can’t see the stairs or track the board.</p>
+    </div>
+  </section>
+
+  <section class="tricks wrap" id="tricks">
+    <div class="intro">
+      <span class="small tag">Tricks</span>
+      <h2><span id="trick-title">Tre flip</span>
+        <svg class="swipe" viewBox="0 0 520 54" aria-hidden="true">
+          <path d="M8 39 Q185 -2 504 10 Q206 17 47 44 Q276 8 511 28"/>
+          <path d="M9 46 Q213 4 468 4 M31 45 Q229 13 514 34 M142 31 Q308 13 469 28"/>
+        </svg>
+      </h2>
+      <p id="description">The back foot scoops the tail. The board spins 360° and does a kickflip before the G1 catches it with both feet.</p>
+      <div class="actions">
+        <button id="watch" disabled><span class="play-icon"><svg><use href="#play"/></svg></span><span>Watch replay</span></button>
+      </div>
+    </div>
+    <div class="art">
+      <div class="print" aria-hidden="true"></div>
+      <svg class="doodles" viewBox="0 0 640 620" aria-hidden="true">
+        <path class="burst" d="M151 119 108 65l36 52 M126 135l-58-26 51 20 M111 151l-37-1 33 5"/>
+        <path class="star" d="m509 68 26-57-4 57 56-15-49 34 32 38-49-23-34 49 12-57-54 1 53-19-18-40z"/>
+        <path class="curl" d="M199 424C42 477 5 587 256 536m-52-24q20 15 57 23l-54 43"/>
+      </svg>
+      <canvas id="replay" role="img" aria-label="The G1 midway through a tre flip. Drag horizontally to rotate the view."></canvas>
+      <div class="orbit-hint" aria-hidden="true">
+        <svg viewBox="0 0 44 22"><path d="M13 6C-7 9 2 18 25 17s21-11 7-11M10 2l5 4-5 5"/></svg>
+        Drag to rotate
+      </div>
+    </div>
+    <div class="replay-bar">
+      <div class="timeline">
+        <input type="range" id="seek" aria-label="Scrub replay" min="0" max="1000" value="0" disabled>
+        <button id="rate" aria-label="Change replay speed" disabled>0.25×</button>
+      </div>
+      <div class="clips">
+        <button class="circle" id="prev" aria-label="Previous trick" disabled><svg class="back"><use href="#arrow-right"/></svg></button>
+        <span id="clip-name" aria-live="polite">Tre flip</span>
+        <button class="circle" id="next" aria-label="Next trick" disabled><svg><use href="#arrow-right"/></svg></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap training" id="training">
+    <div class="section-head">
+      <div><span class="small tag">Training</span><h2>Learning to land</h2></div>
+      <p>We adapted <a href="https://github.com/fuyichen0725/blinkmimic">BlinkMimic</a>’s model-based reinforcement learning approach to track both the G1 and a freely moving skateboard. Slow-motion footage shaped our reference motion. We saw skaters hold the tail down through the first 60–90° of spin.</p>
+    </div>
+    <figure class="practice">
+      <p class="practice-time">Practice across all riders totaled <strong>17 days in MuJoCo</strong> and <strong>2.6 years in the world model</strong>. The timeline shows MuJoCo time.</p>
+      <div id="stages" role="group" aria-label="Choose how much practice the robot has had"></div>
+      <canvas id="sequence" role="img"></canvas>
+      <figcaption>
+        <button class="circle" id="advance" aria-label="Play training progression"><svg><use href="#play"/></svg></button>
+        <span id="attempt" aria-live="polite"></span>
+      </figcaption>
+    </figure>
+    <div class="explain">
+      <div><h3>Model the board</h3><p>We trained a world model on MuJoCo data to predict rider and board motion, truck angles and foot contact. When we varied the back-foot scoop in training, board position error on unseen scoops fell from 31 to 21&nbsp;mm at 160&nbsp;ms.</p></div>
+      <div><h3>Train in imagination</h3><p>The policy reacted to predicted sensor readings for 32 steps at a time. We backpropagated through those 0.64 seconds of motion in the differentiable world model. That let feedback at the catch refine the scoop that started the spin.</p></div>
+      <div><h3>Ride by feel</h3><p>At 50&nbsp;Hz, the policy uses joint and inertial sensor readings and past actions to adjust 29 joint targets from the reference motion. It handles both tricks on flat ground and stairs without seeing the board’s state or running the world model.</p></div>
+    </div>
+    <div class="model-check" id="world-model">
+      <div>
+        <h3>How close was the prediction?</h3>
+        <p>For one tre flip, we gave the model the same starting state and motor commands as MuJoCo. Scrub through the flip to compare the board’s position and rotation.</p>
+        <dl class="gaps">
+          <div><dt class="small">Position gap</dt><dd id="position-gap"></dd></div>
+          <div><dt class="small">Rotation gap</dt><dd id="rotation-gap"></dd></div>
+        </dl>
+      </div>
+      <div>
+        <div class="model-labels small"><span>MuJoCo</span><span>World model</span></div>
+        <canvas id="prediction" role="img" aria-label="MuJoCo replay on the left and the world model’s prediction on the right"></canvas>
+        <div class="timeline">
+          <button class="circle" id="model-play" aria-label="Play prediction comparison"><svg><use href="#play"/></svg></button>
+          <input type="range" id="model-step" aria-label="Prediction time" min="0" max="32" value="12">
+          <span id="model-time" class="small"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="results" id="results">
+    <div class="wrap">
+      <div class="section-head">
+        <div><span class="small tag">Results</span><h2>1,485 landed</h2></div>
+        <p>We tested one controller on 1,600 runs from unfamiliar starts. To count, the robot had to catch the board with both feet and roll away upright.</p>
+      </div>
+      <div class="stats">
+        <div class="conditions">
+          <fieldset><legend class="hidden">Test conditions</legend>
+            <label><input type="radio" name="test" value="0" checked>Standard</label>
+            <label><input type="radio" name="test" value="1">Disturbed</label>
+          </fieldset>
+          <h3 id="total"></h3><p id="conditions"></p>
+        </div>
+        <div class="chart">
+          <div class="key"><span>Ollie</span><span>Tre flip</span><span>Landings per 100 tries</span></div>
+          <div id="scores" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="crowd">
+      <video id="crowd" muted loop playsinline preload="none" poster="./media/crowd.jpg" aria-label="784 simulated G1 robots skating together"></video>
+      <div class="wrap">
+        <h2>784 riders<br>in sync</h2>
+        <p>An earlier version learned both tricks on flat ground. Here it is running 784 times at once.</p>
+        <button id="film" class="circle" aria-label="Play video"><svg><use href="#play"/></svg></button>
+      </div>
+    </div>
+    <div class="wrap about">
+      <div><h3>About Project Tre Flip</h3><p>Everything here happens in simulation. The robot starts rolling and relies on a cue near the edge. It still needs to learn how to push, steer and choose when to pop.</p></div>
+      <div><h3>Built with</h3><a href="https://mujoco.org/">MuJoCo ↗</a><a href="https://github.com/fuyichen0725/blinkmimic">BlinkMimic ↗</a></div>
+      <div><h3>Related projects</h3><a href="https://aditya.bhatts.org/TheBlindSkateboarder/">The Blind Skateboarder ↗</a><a href="https://arxiv.org/abs/2612.13867">Trick lines from Waterloo ↗</a></div>
+    </div>
+  </section>
+</main>
+<footer class="wrap"><a class="brand" href="#top"><img src="./mark.svg" alt="" width="42" height="35">Project Tre Flip</a><a class="small" href="#top">Back to top <svg class="up"><use href="#arrow-right"/></svg></a></footer>
+</body>
+</html>
