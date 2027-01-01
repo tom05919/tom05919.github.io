@@ -71,18 +71,21 @@ function drawScan({ point, trail, scan, box }) {
 }
 
 const scenes = [
-  [0, 'In pursuit', 'The orange arrow is the robot. The green dot shows where it thinks the person is. The camera gives direction and LiDAR measures distance.'],
-  [173, 'Behind the chair', 'The green box disappears. The amber circle is a prediction. Watch the right edge of the camera.'],
-  [228, 'Found again', 'Same person, new number. The tracker assigned ID 301 and the appearance model recognized the match.'],
-  [265, 'Behind the bin', 'The camera loses its match again. A bin can return a convincing distance reading, so the robot waits for a visual match.'],
-  [342, 'Back in view', 'Now the tracker calls them 310. They’re heading straight for the robot.'],
-  [414, 'Too close', 'Only legs fill the frame. The robot turns, but the person gets away. This is the pass I recreated in simulation below.']
+  [0, 'Hide and seek', 'Keep an eye on the patterned shirt. On the LiDAR map, the orange arrow is the robot and the green dot is the person it’s following.'],
+  [85, 'Behind the box', 'The box blocks the camera. The amber circle shows where the robot thinks the person might be. Watch the right side of the frame.'],
+  [150, 'Found again', 'Same shirt, new number. The robot recognizes 2046 as the person it was following and turns to face them.'],
+  [251, 'A second try', 'This time the person ducks behind the box from the other side. Several people are still in view. The robot keeps looking.'],
+  [304, 'Two for two', 'There they are on the right. The tracker assigns ID 2111 and the robot picks up the trail again.']
 ]
 
 function startReplay(frames) {
   video.controls = false
   document.querySelectorAll('.map, .camera .tag, .controls, #jump, #commentary').forEach(el => el.hidden = false)
   document.querySelector('.screen').classList.add('ready')
+  const [, firstLoss, firstMatch, secondLoss, secondMatch] = scenes
+  for (const [i, scene] of scenes.slice(1).entries()) {
+    seek.style.setProperty('--event' + i, scene[0] / frames.length * 100 + '%')
+  }
   let current = -1
   let next
   function render() {
@@ -109,11 +112,13 @@ function startReplay(frames) {
     seek.style.setProperty('--played', t / seek.max * 100 + '%')
     document.querySelector('#time').textContent = '00:' + String(Math.floor(t)).padStart(2, '0')
     const scene = scenes.findLast(([start]) => start <= index)
-    moment.textContent = 'LAB REPLAY  /  ' + scene[1]
+    moment.textContent = 'CROWD DEMO  /  ' + scene[1]
     commentary.textContent = scene[2]
     next = scenes[scenes.indexOf(scene) + 1]
-    jump.textContent = !next ? 'Replay from start ↺' : index < 173 ? 'Jump to first loss →' :
-      index < 228 || index >= 265 && index < 342 ? 'See the match →' : next[1] + ' →'
+    if (next === firstLoss) jump.textContent = 'Jump to first loss →'
+    if (next === secondLoss) jump.textContent = 'Jump to second loss →'
+    if (next === firstMatch || next === secondMatch) jump.textContent = 'See the match →'
+    if (!next) jump.textContent = 'Replay from start ↺'
   }
   new ResizeObserver(() => {
     canvas.width = canvas.clientWidth * 2

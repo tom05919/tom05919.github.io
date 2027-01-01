@@ -32,11 +32,11 @@
     <div class="screen" role="region" aria-label="Robot camera and LiDAR replay">
       <div class="head">
         <span id="state">CAMERA REPLAY</span>
-        <span><span class="device">JETSON ORIN NANO &nbsp;·&nbsp; </span>DEC 14, 2026</span>
+        <span><span class="device">JETSON ORIN NANO &nbsp;·&nbsp; </span>DEC 15, 2026</span>
       </div>
       <div class="panes">
         <div class="camera">
-          <video id="run" src="run.mp4" poster="start.jpg" width="960" height="540" controls playsinline muted preload="none" aria-label="The robot follows a person past a chair and a blue bin. The person walks close by and disappears from view."></video>
+          <video id="run" src="run.mp4" poster="start.jpg" width="960" height="540" controls playsinline muted preload="none" aria-label="A person in a patterned shirt hides behind a cardboard box twice. The robot finds them both times among the spectators."></video>
           <div id="box" hidden><span></span></div>
           <span class="tag" hidden>01 &nbsp; CAMERA</span>
         </div>
@@ -52,13 +52,13 @@
           </svg>
         </button>
         <span id="time">00:00</span>
-        <input id="seek" type="range" min="0" max="33" step="0.0625" value="0" aria-label="Replay position in seconds">
-        <span>00:33</span>
+        <input id="seek" type="range" min="0" max="21" step="0.0625" value="0" aria-label="Replay position in seconds">
+        <span>00:21</span>
         <button id="speed" title="Change replay speed">1×</button>
       </div>
     </div>
     <div class="caption">
-      <span id="moment">Lab replay · A close pass</span>
+      <span id="moment">Crowd demo · Hide and seek</span>
       <button id="jump" hidden>Jump to first loss →</button>
     </div>
     <p id="commentary" hidden></p>
@@ -67,7 +67,7 @@
       <div>
         <span class="label">01 &nbsp; / &nbsp; IDENTITY</span>
         <h2>Three IDs. One person.</h2>
-        <p>Watch the number above the camera. It starts at 281, changes to 301 after the chair, then 310 after the blue bin. If I’d told the robot to follow 281, it would have stopped at the chair.</p>
+        <p>Watch the number above the camera. The person in the patterned shirt starts as 1941. Each time they disappear behind the box, the tracker gives them a new number when they come back. First 2046, then 2111.</p>
         <p>I used OSNet to learn what the chosen person looks like. With each clear view, the robot updates a small classifier that distinguishes them from other people in the room. When a new track appears, it checks for a match.</p>
       </div>
       <div class="result">
@@ -81,7 +81,7 @@
       <div>
         <span class="label">02 &nbsp; / &nbsp; SEARCH</span>
         <h2>Which way did they go?</h2>
-        <p>At 26 seconds in the lab replay the person walks right past the camera. The robot loses them and turns the wrong way. I rebuilt that pass in MuJoCo to try the same move over and over.</p>
+        <p>The day before this demo, someone walked so close that the camera could only see their legs. The robot lost them and turned the wrong way. I rebuilt that pass in MuJoCo to try the same move over and over.</p>
         <p>I let the robot use the last glimpse of a pair of legs to decide which way to turn. It still needs a clear camera match before it starts following again.</p>
         <p>The new search passed <strong>20 of 20 simulated trials</strong>, up from 17. In the comparison, watch which way the chairs slide across the two views.</p>
       </div>

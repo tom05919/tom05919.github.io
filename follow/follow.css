@@ -87,8 +87,9 @@
   cursor: pointer;
   margin: 0;
   background: linear-gradient(#ff8044, #ff8044) left center / var(--played, 0%) 6px no-repeat,
-    linear-gradient(to right, #56625e 32.8%, #ba8950 32.8% 43.2%, #56625e 43.2% 50.2%,
-      #ba8950 50.2% 64.8%, #56625e 64.8% 78.4%, #ba8950 78.4%) center / 100% 6px no-repeat;
+    linear-gradient(to right, #56625e var(--event0), #ba8950 var(--event0) var(--event1),
+      #56625e var(--event1) var(--event2), #ba8950 var(--event2) var(--event3),
+      #56625e var(--event3)) center / 100% 6px no-repeat;
 }
 #seek::-webkit-slider-thumb {
   appearance: none;
