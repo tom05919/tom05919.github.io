@@ -1,0 +1,97 @@
+:root:not([data-theme="dark"]) { --paper: #f5f7f5; --ink: #172837 }
+.art { position: relative; width: 23%; margin-right: 3% }
+.art img { width: 54%; display: block; margin-left: auto; animation: bob 2s steps(4) infinite }
+.art::before, .art::after {
+  content: "";
+  position: absolute;
+  width: 38%;
+  top: 68%;
+  right: 53%;
+  height: 4%;
+  background: repeating-linear-gradient(90deg, #469bc4 0 24%, transparent 24% 36%, #469bc4 36% 48%, transparent 48% 68%);
+  animation: wake 2s steps(8) infinite;
+}
+.art::after { top: 77%; right: 47%; width: 29%; animation-delay: -1s }
+@keyframes bob { 50% { transform: translateY(-4%) } }
+@keyframes wake { to { background-position-x: -46px } }
+#viewer {
+  position: relative;
+  height: clamp(460px, 54vh, 620px);
+  border: 1px solid #c3d1d4;
+  border-radius: 16px;
+  background: radial-gradient(#c4d2d8 .9px, transparent 1px) 0 0 / 16px 16px, #e6eef2;
+  overflow: hidden;
+  color: #132b3c;
+  font: 12px/1.4 var(--mono);
+}
+#viewer canvas, #still { width: 100%; height: 100%; display: block; object-fit: contain }
+#viewer canvas { cursor: grab; outline-offset: -5px; filter: drop-shadow(2px 12px 8px #14394830) }
+#viewer canvas:active { cursor: grabbing }
+.revisions, .tools, #hint, .size { position: absolute }
+.revisions, .tools {
+  display: flex;
+  border-radius: 9px;
+  padding: 4px;
+  background: white;
+  box-shadow: 0 1px 5px #17324a25;
+}
+.revisions { left: 16px; top: 16px }
+.size { right: 20px; top: 26px }
+.tools { right: 16px; bottom: 16px; font: 21px Inter, sans-serif }
+#hint, .size { pointer-events: none; background: #e6eef2db; padding: 3px 5px; border-radius: 4px }
+#hint { left: 16px; bottom: 24px }
+#viewer button { height: 36px; min-width: 38px; border-radius: 6px }
+.revisions button { padding: 0 14px }
+#viewer button:hover { background: #e6eef2; color: #132b3c }
+#viewer [aria-pressed="true"], #viewer [aria-pressed="true"]:hover { background: #132b3c; color: white }
+#viewer button:disabled { color: #887 }
+.caption { min-height: 32px; margin-top: 12px }
+.caption button { padding: 9px 0 }
+.lights { display: flex; gap: 24px; align-items: center; justify-content: space-between; margin-top: 30px }
+.lights h2 { font-size: 30px; margin-bottom: 4px }
+.lights p { font-size: 14px }
+#indicators { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px }
+#indicators button {
+  padding: 12px 15px;
+  background: #e4ebed;
+  color: #172837;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 540;
+  white-space: nowrap;
+}
+#indicators span { display: block; font: 12px var(--mono); margin-bottom: 5px }
+#indicators span::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  display: inline-block;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: #899897;
+}
+#indicators button:hover { background: #d0e0e5 }
+#indicators [aria-pressed="true"], #indicators [aria-pressed="true"]:hover { background: #152e39; color: white }
+#indicators [aria-pressed="true"] span::before { background: #c1ff24; box-shadow: 0 0 8px #c1ff24 }
+.circuits { align-items: flex-start }
+.model-note { margin-top: 40px; font-size: 13px; color: var(--muted) }
+@media (max-width: 900px) {
+  .lights { flex-direction: column; align-items: stretch; gap: 12px }
+}
+@media (max-width: 780px) {
+  .hero .art { top: 20px; margin-right: 2%; width: 27% }
+  #viewer { height: clamp(360px, 95vw, 465px) }
+}
+@media (max-width: 540px) {
+  header span { font-size: 11px }
+  .hero .art { top: 21px; width: 30% }
+  .revisions { top: 8px; left: 8px }
+  .revisions button { padding: 0 9px }
+  .size { top: 19px; right: 9px }
+  .tools { bottom: 8px; right: 8px }
+  #hint { left: 7px; bottom: 18px; font-size: 10px; max-width: 47% }
+  .caption { gap: 0 }
+  #indicators { gap: 4px }
+  #indicators button { padding: 11px 2px; font-size: 11px }
+  .lights { margin-top: 18px }
+}

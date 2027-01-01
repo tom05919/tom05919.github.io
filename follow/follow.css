@@ -1,0 +1,134 @@
+.art { width: 25%; margin-right: 12px; position: relative }
+.art img { display: block; width: 100% }
+.art::after {
+  content: "?";
+  font: bold clamp(17px, 2vw, 26px) var(--mono);
+  position: absolute;
+  top: -18%;
+  left: 12%;
+  color: var(--orange);
+  opacity: 0;
+}
+.playing .art img { animation: run .42s steps(2) infinite alternate }
+.lost .art img { clip-path: inset(0 51% 0 0); animation: none }
+.lost .art::after { opacity: 1 }
+@keyframes run { to { transform: translateY(-4px) } }
+[data-theme="dark"] .art { filter: drop-shadow(0 0 1px #fff9) }
+.screen {
+  --signal: #baff84;
+  background: #141c1b;
+  padding: 0 12px 12px;
+  color: #ebefe8;
+  border-radius: 18px;
+  box-shadow: 0 3px 0 #090c0a, 0 10px 30px #2e291012;
+}
+.lost .screen { --signal: #ffbc60 }
+.head, .controls, .tag, #box, .caption { font: 12px var(--mono); letter-spacing: .02em }
+.head, .controls { display: flex; align-items: center; justify-content: space-between }
+.head { padding: 14px 9px; color: #b0bbb2 }
+#state { color: #ebefe8 }
+#state::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 10px;
+  background: var(--signal);
+}
+.panes { border-radius: 7px; overflow: hidden }
+.ready .panes { display: grid; grid-template-columns: 66% 1fr; gap: 4px }
+.camera, .map { position: relative; min-width: 0 }
+.camera video { display: block; width: 100%; height: auto }
+.ready video#run { cursor: pointer }
+.map { background: #0d1816 }
+.map canvas { position: absolute; width: 100%; height: 100% }
+.tag {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  font-size: 11px;
+  color: #fafdf6;
+  background: #0c1213cf;
+  border-radius: 4px;
+  padding: 5px 8px;
+  pointer-events: none;
+}
+#box {
+  position: absolute;
+  border: 2px solid var(--signal);
+  box-shadow: 0 0 3px #0006;
+  pointer-events: none;
+}
+#box span {
+  position: absolute;
+  top: 100%;
+  left: -2px;
+  background: var(--signal);
+  color: #141c1b;
+  padding: 3px 5px;
+  white-space: nowrap;
+  font-weight: 600;
+}
+#box.low span { top: auto; bottom: 0; left: 0 }
+.controls { gap: 20px; padding: 16px 9px 4px }
+.controls button { height: 40px; width: 40px; flex: none }
+.controls button:hover { color: #ff905a }
+#play { background: #ff8044; color: #181c19; border-radius: 50%; display: grid; place-items: center }
+#play:hover { background: #ff996a }
+.pause, .playing .play { display: none }
+.playing .pause { display: block }
+#seek {
+  appearance: none;
+  flex: auto;
+  width: 0;
+  min-width: 0;
+  height: 36px;
+  cursor: pointer;
+  margin: 0;
+  background: linear-gradient(#ff8044, #ff8044) left center / var(--played, 0%) 6px no-repeat,
+    linear-gradient(to right, #56625e 32.8%, #ba8950 32.8% 43.2%, #56625e 43.2% 50.2%,
+      #ba8950 50.2% 64.8%, #56625e 64.8% 78.4%, #ba8950 78.4%) center / 100% 6px no-repeat;
+}
+#seek::-webkit-slider-thumb {
+  appearance: none;
+  background: #fff;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+}
+#seek::-moz-range-thumb { background: #fff; width: 14px; height: 14px; border: none; border-radius: 50% }
+.caption { min-height: 32px; margin-top: 12px }
+.caption button { padding: 10px 0 }
+#commentary { font-size: 15px; margin-top: 4px }
+.result { background: #e9ecd9; padding: clamp(24px, 3vw, 42px); border-radius: 14px; color: #23392c }
+.result .label, .result p { color: #374c3e }
+.result p { font-size: 15px }
+.result strong { display: block; font: 580 70px/1 var(--serif); letter-spacing: -.055em }
+.result i { font-size: .56em; font-weight: 400 }
+.matches { display: flex; gap: 7px; margin: 4px 0 18px }
+.matches::before {
+  content: "";
+  height: 24px;
+  width: 252px;
+  background: url("data:image/svg+xml,%3Csvg width='28' height='24' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill='%23233c2b' d='M0 0h22v22H0z'/%3E%3Cpath fill='%23bbfa92' d='M4 10h3v3h3v-3h3V7h3V4h3v4h-2v3h-3v3h-3v3H8v-2H6v-2H4z'/%3E%3C/svg%3E") left center / calc(100% / 9) auto repeat-x;
+}
+.cad { background: #ecebe5; border-radius: 12px; overflow: hidden; aspect-ratio: 1.35 }
+.cad img { width: 100%; height: 100%; object-fit: cover; mix-blend-mode: multiply }
+@media (max-width: 780px) {
+  .head, .controls, .caption { font-size: 11px }
+  .controls { gap: 11px; padding: 10px 3px 0 }
+  .screen { padding: 0 8px 8px; border-radius: 12px }
+  .tag { font-size: 9px; bottom: 6px; left: 6px; padding: 3px 5px }
+}
+@media (max-width: 620px) {
+  .device { display: none }
+  .head { padding: 12px 3px }
+  .ready .panes { grid-template-columns: 100% }
+  .map { height: clamp(196px, 52vw, 235px) }
+  #box { font-size: 10px }
+  #box span { padding: 1px 4px }
+  .controls { gap: 9px }
+  .caption { margin-top: 8px; gap: 2px }
+  #commentary { font-size: 14px }
+}

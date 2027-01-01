@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en" id="top">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tiger VCU · Tom Wang</title>
+  <meta name="description" content="Turn over two revisions of my low-voltage control board for Princeton’s electric hydroplane, compare footprints, and try the four status LEDs.">
+  <link rel="icon" href="../assets/boat.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../project.css">
+  <link rel="stylesheet" href="board.css">
+  <script>
+    try {
+      if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark'
+    } catch {}
+  </script>
+  <script type="module" src="board.js"></script>
+</head>
+<body>
+  <header>
+    <a href="../#projects">← &nbsp; Tom Wang</a>
+    <span>Princeton Electric Speed Boating</span>
+  </header>
+  <main>
+    <div class="hero">
+      <div>
+        <h1>Tiger VCU<span>.</span></h1>
+        <p>I designed a vehicle control unit for Tiger, our electric hydroplane. One low-voltage board handles startup, talks to the battery and switches on the cooling system.</p>
+      </div>
+      <div class="art" aria-hidden="true"><img src="../assets/boat.svg" alt=""></div>
+    </div>
+
+    <div id="viewer" role="region" aria-label="Tiger control board">
+      <img id="still" src="v2.webp" width="1220" height="1024" alt="Second VCU revision with an ESP32-S3, four relays and four green status LEDs.">
+      <canvas hidden tabindex="0" aria-label="3D model. Drag or use arrow keys to rotate. Use plus and minus to zoom and Home to reset."></canvas>
+      <div class="revisions" role="group" aria-label="Board revision" hidden>
+        <button value="1" aria-pressed="false">Rev 01</button>
+        <button value="2" aria-pressed="true">Rev 02</button>
+      </div>
+      <span class="size">94 × 126 mm</span>
+      <span id="hint" role="status">KiCad render</span>
+      <div class="tools" hidden>
+        <button id="out" aria-label="Zoom out" title="Zoom out">−</button>
+        <button id="in" aria-label="Zoom in" title="Zoom in">+</button>
+        <button id="reset" aria-label="Reset view" title="Reset view">⟲</button>
+      </div>
+    </div>
+    <noscript><a href="v1.webp">View the first revision</a></noscript>
+    <div class="caption">
+      <span id="revision" aria-live="polite">REV 02 &nbsp; / &nbsp; FEB 2026 &nbsp; · &nbsp; 1206 fuses</span>
+      <button id="fuses" hidden>Compare fuse sizes ↗</button>
+    </div>
+
+    <section class="lights" hidden>
+      <div>
+        <h2>Light up the board.</h2>
+        <p>Select a relay command to see its status LED in the model.</p>
+      </div>
+      <div id="indicators" role="group" aria-label="Preview the four status LEDs">
+        <button value="D2" aria-pressed="false"><span>D2</span>Precharge</button>
+        <button value="D3" aria-pressed="false"><span>D3</span>BMS</button>
+        <button value="D4" aria-pressed="false"><span>D4</span>High voltage</button>
+        <button value="D5" aria-pressed="false"><span>D5</span>Cooling</button>
+      </div>
+    </section>
+
+    <section class="story">
+      <div>
+        <span class="label">01 &nbsp; / &nbsp; ON THE BENCH</span>
+        <h2>Big enough for a soldering iron.</h2>
+        <p>The first layout looked roomy on my monitor. At the bench, a 0402 fuse was only a millimeter long. We bridged pads while soldering by hand and damaged components during testing.</p>
+        <p>In February we kept the same outline and made room for larger parts. All six fuses went from 0402 to 1206. The two tiny capacitors on the CAN lines grew from 0201 to 0805.</p>
+        <p>We ran out of time to get another board made and tested, so we raced with a simpler setup. Now I think about how I’ll reach each pad with an iron while I’m still placing parts.</p>
+      </div>
+      <figure>
+        <img loading="lazy" width="1600" height="1381" src="prototype.webp" alt="Partially assembled green Tiger board with an ESP32, microSD socket and empty relay footprints on the workbench.">
+        <figcaption>Our prototype midway through assembly. The four empty outlines along the bottom are for the relays.</figcaption>
+      </figure>
+    </section>
+    <section class="story circuits">
+      <div>
+        <span class="label">02 &nbsp; / &nbsp; CIRCUITS</span>
+        <h2>From battery to bits.</h2>
+        <p>I stepped the boat’s 12 V supply down to 5 V with a buck converter. A linear regulator then brought it down to 3.3 V for the ESP32-S3. Splitting the job kept the linear regulator from turning the whole voltage drop into heat.</p>
+        <p>A CAN transceiver connects the ESP32 to the battery management system (BMS) and inverter. I included a microSD socket so we could record the messages for later.</p>
+      </div>
+      <div>
+        <span class="label">03 &nbsp; / &nbsp; DIAGNOSTICS</span>
+        <h2>Four lights, four clues.</h2>
+        <p>I used MOSFETs to let the 3.3 V controller switch 12 V relay coils. Each output has a matching LED, so during testing we could see which commands were active without plugging in a laptop.</p>
+        <p>Reading left to right along the board’s lower edge, D2 shows precharge, D3 battery management, D4 high voltage and D5 cooling.</p>
+      </div>
+    </section>
+    <p class="model-note">Both models come from our KiCad layouts. I used standard package models for parts without dedicated 3D files, including the test points. The LED demonstration shows simulated commands.</p>
+  </main>
+  <footer><a href="../#projects">← All projects</a><a href="#top">Back to top ↑</a></footer>
+</body>
+</html>

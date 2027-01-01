@@ -1,0 +1,62 @@
+@import url("style.css");
+
+:root {
+  --paper: #f8f6ee;
+  --ink: #20241f;
+  --text: #494b44;
+  --line: #20241f30;
+  --orange: #e06024;
+  --mono: Menlo, Consolas, monospace;
+}
+:root[data-theme="dark"] { --orange: #ff8c52 }
+body { max-width: 1090px; font-size: 16px }
+header {
+  margin: 0;
+  padding: 24px 0 16px;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+  font-weight: 520;
+}
+.hero, .caption, .story { display: flex; align-items: center; justify-content: space-between }
+.hero { padding: 48px 0 28px; gap: 24px }
+h1 { font: 550 clamp(62px, 8vw, 92px)/.94 var(--serif); letter-spacing: -.062em; padding: 0 0 10px }
+h1 span { color: var(--orange) }
+p, figcaption { color: var(--text); text-wrap: pretty }
+.hero p { font-size: 18px; max-width: 600px; line-height: 1.5 }
+.caption, .label { font: 12px/1.5 var(--mono); letter-spacing: .015em }
+.caption { gap: 14px; margin: 18px 0 0; color: var(--text) }
+.caption button, .caption a { color: var(--accent); font-weight: 600 }
+.caption button:hover, .caption a:hover { text-decoration: underline; text-underline-offset: 3px }
+.story {
+  gap: 7%;
+  margin-top: 54px;
+  padding-top: 54px;
+  border-top: 1px solid var(--line);
+}
+.story > * { min-width: 0; flex: 1 }
+.story p + p { margin-top: 14px }
+.label { display: block; color: var(--accent); margin-bottom: 14px }
+h2 { font-size: clamp(34px, 4vw, 45px); letter-spacing: -.045em; text-wrap: balance }
+figure { margin: 0 }
+figure > img, figure > video { width: 100%; height: auto; display: block; border-radius: 12px }
+figcaption { font-size: 13px; margin-top: 10px }
+footer { margin-top: 60px }
+[hidden] { display: none !important }
+@media (max-width: 780px) {
+  .hero { padding: 36px 0 22px; position: relative }
+  .hero p { font-size: 16px; max-width: 570px }
+  h1 { font-size: clamp(44px, 10.3vw, 66px); padding-bottom: 14px }
+  .hero .art { position: absolute; right: 0; top: 30px; margin: 0; width: min(33%, 180px) }
+  .story { flex-direction: column; align-items: stretch; padding-top: 35px; margin-top: 35px; gap: 25px }
+  .caption { flex-wrap: wrap; margin-top: 14px; gap: 8px; font-size: 11px }
+}
+@media (max-width: 500px) {
+  header { padding: 18px 0 14px; font-size: 13px }
+  .hero { padding-top: 30px }
+  .hero .art { top: 27px }
+  .label { margin-bottom: 10px }
+  footer { margin: 38px 0 }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important }
+}

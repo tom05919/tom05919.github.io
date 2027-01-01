@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en" id="top">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Follow me · Tom Wang</title>
+  <meta name="description" content="Replay a two-wheeled robot’s camera and LiDAR in sync, then see how I taught it to find the same person after losing sight of them.">
+  <link rel="icon" href="../assets/leaf.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../project.css">
+  <link rel="stylesheet" href="follow.css">
+  <script>
+    try {
+      if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark'
+    } catch {}
+  </script>
+  <script defer src="replay.js"></script>
+</head>
+<body>
+  <header>
+    <a href="../#projects">← &nbsp; Tom Wang</a>
+    <a href="https://github.com/tom05919/RobotPersonFollowing">View code ↗</a>
+  </header>
+  <main>
+    <div class="hero">
+      <div>
+        <h1>Follow me<span>.</span></h1>
+        <p>I built a two-wheeled robot that follows the person you pick. What happens when they slip out of sight?</p>
+      </div>
+      <div class="art" aria-hidden="true"><img src="chase.svg" alt=""></div>
+    </div>
+
+    <div class="screen" role="region" aria-label="Robot camera and LiDAR replay">
+      <div class="head">
+        <span id="state">CAMERA REPLAY</span>
+        <span><span class="device">JETSON ORIN NANO &nbsp;·&nbsp; </span>DEC 14, 2026</span>
+      </div>
+      <div class="panes">
+        <div class="camera">
+          <video id="run" src="run.mp4" poster="start.jpg" width="960" height="540" controls playsinline muted preload="none" aria-label="The robot follows a person past a chair and a blue bin. The person walks close by and disappears from view."></video>
+          <div id="box" hidden><span></span></div>
+          <span class="tag" hidden>01 &nbsp; CAMERA</span>
+        </div>
+        <div class="map" hidden>
+          <canvas width="688" height="756" role="img" aria-label="LiDAR scan from above. The orange arrow is the robot. The dot shows the estimated position of the person."></canvas>
+          <span class="tag">02 &nbsp; LiDAR &nbsp; / &nbsp; 1 m rings</span>
+        </div>
+      </div>
+      <div class="controls" hidden>
+        <button id="play" aria-label="Play replay">
+          <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true">
+            <path class="play" d="M5 2 18 10 5 18z"/><path class="pause" d="M4 3h4v14H4zm8 0h4v14h-4z"/>
+          </svg>
+        </button>
+        <span id="time">00:00</span>
+        <input id="seek" type="range" min="0" max="33" step="0.0625" value="0" aria-label="Replay position in seconds">
+        <span>00:33</span>
+        <button id="speed" title="Change replay speed">1×</button>
+      </div>
+    </div>
+    <div class="caption">
+      <span id="moment">Lab replay · A close pass</span>
+      <button id="jump" hidden>Jump to first loss →</button>
+    </div>
+    <p id="commentary" hidden></p>
+
+    <section class="story identity">
+      <div>
+        <span class="label">01 &nbsp; / &nbsp; IDENTITY</span>
+        <h2>Three IDs. One person.</h2>
+        <p>Watch the number above the camera. It starts at 281, changes to 301 after the chair, then 310 after the blue bin. If I’d told the robot to follow 281, it would have stopped at the chair.</p>
+        <p>I used OSNet to learn what the chosen person looks like. With each clear view, the robot updates a small classifier that distinguishes them from other people in the room. When a new track appears, it checks for a match.</p>
+      </div>
+      <div class="result">
+        <span class="label">A DIFFERENT DRIVE &nbsp; / &nbsp; DEC 13</span>
+        <strong>9 <i>for</i> 9</strong>
+        <div class="matches" aria-hidden="true"></div>
+        <p>On a 72-meter drive, we counted nine gaps of at least half a second. We checked the frames on both sides of each gap. The robot found the same person every time.</p>
+      </div>
+    </section>
+    <section class="story">
+      <div>
+        <span class="label">02 &nbsp; / &nbsp; SEARCH</span>
+        <h2>Which way did they go?</h2>
+        <p>At 26 seconds in the lab replay the person walks right past the camera. The robot loses them and turns the wrong way. I rebuilt that pass in MuJoCo to try the same move over and over.</p>
+        <p>I let the robot use the last glimpse of a pair of legs to decide which way to turn. It still needs a clear camera match before it starts following again.</p>
+        <p>The new search passed <strong>20 of 20 simulated trials</strong>, up from 17. In the comparison, watch which way the chairs slide across the two views.</p>
+      </div>
+      <figure>
+        <video controls playsinline muted width="960" height="768" poster="sim.jpg" preload="none" src="sim.mp4" aria-label="Simulated close pass. The original search above misses the turn and the revised search below recovers the person."></video>
+        <figcaption>MuJoCo replay. Original search above, revised turn below.</figcaption>
+      </figure>
+    </section>
+    <section class="story">
+      <div>
+        <span class="label">03 &nbsp; / &nbsp; HARDWARE</span>
+        <h2>First, stay upright.</h2>
+        <p>I designed a vented case for the Jetson and a hollow mast for the camera cable. Once I put that weight above the wheels, the robot shook 18 times a second.</p>
+        <p>My simulation missed it. The motor logs showed that every time the wheels reversed, the controller gave them too big a kick. I filtered the gyro signal and dialed back that kick until the shaking stopped.</p>
+        <p>My teammate Ty built the mapping and planning system. I connected it to the tracker, using the camera for direction and LiDAR for distance. That kept the robot from swerving between a walker’s left and right legs.</p>
+      </div>
+      <figure>
+        <div class="cad"><img src="mast.png" width="880" height="880" alt="CAD model of the camera housing on a hollow blue mast above the vented Jetson tray."></div>
+        <figcaption>My camera mount and Jetson case. The lens sits 127 mm above the lid.</figcaption>
+      </figure>
+    </section>
+  </main>
+  <footer><a href="../#projects">← All projects</a><a href="#top">Back to top ↑</a></footer>
+</body>
+</html>
